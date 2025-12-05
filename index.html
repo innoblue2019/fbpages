@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>台灣熱門 Facebook 粉絲專頁</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            text-align: center;
+            color: white;
+            margin-bottom: 40px;
+            font-size: 2.5em;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .pages-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .page-item {
+            background: white;
+            border-radius: 10px;
+            padding: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .page-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+        }
+
+        .page-title {
+            text-align: center;
+            margin-bottom: 10px;
+            font-size: 1.1em;
+            color: #333;
+            font-weight: bold;
+        }
+
+        .fb-page {
+            display: flex;
+            justify-content: center;
+        }
+
+        /* 響應式設計 */
+        @media (max-width: 1200px) {
+            .pages-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media (max-width: 900px) {
+            .pages-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 600px) {
+            .pages-grid {
+                grid-template-columns: 1fr;
+            }
+
+            h1 {
+                font-size: 1.8em;
+            }
+        }
+
+        .footer {
+            text-align: center;
+            color: white;
+            margin-top: 40px;
+            padding: 20px;
+            font-size: 0.9em;
+        }
+    </style>
+</head>
+<body>
+    <!-- Facebook SDK -->
+    <div id="fb-root"></div>
+    <script async defer crossorigin="anonymous"
+            src="https://connect.facebook.net/zh_TW/sdk.js#xfbml=1&version=v18.0"
+            nonce="random123">
+    </script>
+
+    <div class="container">
+        <h1>🇹🇼 台灣熱門 Facebook 粉絲專頁</h1>
+
+        <div class="pages-grid">
+            <!-- 1. 蔡阿嘎 -->
+            <div class="page-item">
+                <div class="page-title">蔡阿嘎</div>
+                <div class="fb-page"
+                     data-href="https://www.facebook.com/WithGaLoveTaiwan"
+                     data-tabs="timeline"
+                     data-width="300"
+                     data-height="500"
+                     data-small-header="false"
+                     data-adapt-container-width="true"
+                     data-hide-cover="false"
+                     data-show-facepile="true">
+                </div>
+            </div>
+
+            <!-- 2. 館長成吉思汗 -->
+            <div class="page-item">
+                <div class="page-title">館長成吉思汗</div>
+                <div class="fb-page"
+                     data-href="https://www.facebook.com/MuscleBeachGym"
+                     data-tabs="timeline"
+                     data-width="300"
+                     data-height="500"
+                     data-small-header="false"
+                     data-adapt-container-width="true"
+                     data-hide-cover="false"
+                     data-show-facepile="true">
+                </div>
+            </div>
+
+            <!-- 3. 反正我很閒 -->
+            <div class="page-item">
+                <div class="page-title">反正我很閒</div>
+                <div class="fb-page"
+                     data-href="https://www.facebook.com/Whateverlazyartist"
+                     data-tabs="timeline"
+                     data-width="300"
+                     data-height="500"
+                     data-small-header="false"
+                     data-adapt-container-width="true"
+                     data-hide-cover="false"
+                     data-show-facepile="true">
+                </div>
+            </div>
+
+            <!-- 4. 這群人 TGOP -->
+            <div class="page-item">
+                <div class="page-title">這群人 TGOP</div>
+                <div class="fb-page"
+                     data-href="https://www.facebook.com/TGOP666"
+                     data-tabs="timeline"
+                     data-width="300"
+                     data-height="500"
+                     data-small-header="false"
+                     data-adapt-container-width="true"
+                     data-hide-cover="false"
+                     data-show-facepile="true">
+                </div>
+            </div>
+
+            <!-- 5. 木曜4超玩 -->
+            <div class="page-item">
+                <div class="page-title">木曜4超玩</div>
+                <div class="fb-page"
+                     data-href="https://www.facebook.com/muyes4/"
+                     data-tabs="timeline"
+                     data-width="300"
+                     data-height="500"
+                     data-small-header="false"
+                     data-adapt-container-width="true"
+                     data-hide-cover="false"
+                     data-show-facepile="true">
+                </div>
+            </div>
+
+            <!-- 6. 阿滴英文 -->
+            <div class="page-item">
+                <div class="page-title">阿滴英文</div>
+                <div class="fb-page"
+                     data-href="https://www.facebook.com/rayduenglish"
+                     data-tabs="timeline"
+                     data-width="300"
+                     data-height="500"
+                     data-small-header="false"
+                     data-adapt-container-width="true"
+                     data-hide-cover="false"
+                     data-show-facepile="true">
+                </div>
+            </div>
+
+            <!-- 7. 博恩站起來 -->
+            <div class="page-item">
+                <div class="page-title">博恩站起來</div>
+                <div class="fb-page"
+                     data-href="https://www.facebook.com/StandupBrian"
+                     data-tabs="timeline"
+                     data-width="300"
+                     data-height="500"
+                     data-small-header="false"
+                     data-adapt-container-width="true"
+                     data-hide-cover="false"
+                     data-show-facepile="true">
+                </div>
+            </div>
+
+            <!-- 8. 全聯福利中心 -->
+            <div class="page-item">
+                <div class="page-title">全聯福利中心</div>
+                <div class="fb-page"
+                     data-href="https://www.facebook.com/pxmartofficial"
+                     data-tabs="timeline"
+                     data-width="300"
+                     data-height="500"
+                     data-small-header="false"
+                     data-adapt-container-width="true"
+                     data-hide-cover="false"
+                     data-show-facepile="true">
+                </div>
+            </div>
+
+            <!-- 9. 7-ELEVEN Taiwan -->
+            <div class="page-item">
+                <div class="page-title">7-ELEVEN Taiwan</div>
+                <div class="fb-page"
+                     data-href="https://www.facebook.com/7ELEVEN.TW"
+                     data-tabs="timeline"
+                     data-width="300"
+                     data-height="500"
+                     data-small-header="false"
+                     data-adapt-container-width="true"
+                     data-hide-cover="false"
+                     data-show-facepile="true">
+                </div>
+            </div>
+
+            <!-- 10. 蝦皮購物 Shopee -->
+            <div class="page-item">
+                <div class="page-title">蝦皮購物 Shopee</div>
+                <div class="fb-page"
+                     data-href="https://www.facebook.com/ShopeeTW"
+                     data-tabs="timeline"
+                     data-width="300"
+                     data-height="500"
+                     data-small-header="false"
+                     data-adapt-container-width="true"
+                     data-hide-cover="false"
+                     data-show-facepile="true">
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>使用 Facebook Page Plugin 嵌入台灣熱門粉絲專頁</p>
+            <p>© 2025 - 排版：每列 4 個粉專</p>
+        </div>
+    </div>
+</body>
+</html>
