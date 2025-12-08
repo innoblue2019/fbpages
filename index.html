@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>台灣熱門 Facebook 粉絲專頁 test</title>
+    <title>Facebook 粉絲專頁收集</title>
     <style>
         * {
             margin: 0;
@@ -31,6 +31,99 @@
             text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
         }
 
+        /* 新增粉專表單 */
+        .add-form {
+            background: white;
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .add-form h2 {
+            margin-bottom: 20px;
+            color: #333;
+            font-size: 1.5em;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            color: #555;
+            font-weight: 500;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            font-size: 1em;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1em;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .btn-primary {
+            background: #667eea;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #5568d3;
+        }
+
+        .btn-secondary {
+            background: #6c757d;
+            color: white;
+            margin-left: 10px;
+        }
+
+        .btn-secondary:hover {
+            background: #5a6268;
+        }
+
+        .btn-small {
+            padding: 5px 10px;
+            font-size: 0.85em;
+            margin: 2px;
+        }
+
+        .btn-edit {
+            background: #28a745;
+            color: white;
+        }
+
+        .btn-edit:hover {
+            background: #218838;
+        }
+
+        .btn-delete {
+            background: #dc3545;
+            color: white;
+        }
+
+        .btn-delete:hover {
+            background: #c82333;
+        }
+
         .pages-grid {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
@@ -44,11 +137,24 @@
             padding: 15px;
             box-shadow: 0 10px 30px rgba(0,0,0,0.2);
             transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: move;
+            position: relative;
         }
 
         .page-item:hover {
             transform: translateY(-5px);
             box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+        }
+
+        .page-item.dragging {
+            opacity: 0.5;
+        }
+
+        .page-controls {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 10px;
+            gap: 5px;
         }
 
         .page-title {
@@ -62,6 +168,38 @@
         .fb-page {
             display: flex;
             justify-content: center;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+        }
+
+        .modal.show {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            max-width: 500px;
+            width: 90%;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .modal-content h2 {
+            margin-bottom: 20px;
+            color: #333;
         }
 
         /* 響應式設計 */
@@ -87,6 +225,49 @@
             }
         }
 
+        /* 分頁導航 */
+        .pagination {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            margin: 30px 0;
+            flex-wrap: wrap;
+        }
+
+        .pagination button {
+            padding: 8px 15px;
+            border: none;
+            border-radius: 5px;
+            background: white;
+            color: #667eea;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .pagination button:hover:not(:disabled) {
+            background: #667eea;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .pagination button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .pagination button.active {
+            background: #667eea;
+            color: white;
+        }
+
+        .pagination .page-info {
+            color: white;
+            font-weight: 500;
+            padding: 0 10px;
+        }
+
         .footer {
             text-align: center;
             color: white;
@@ -105,164 +286,328 @@
     </script>
 
     <div class="container">
-        <h1>🇹🇼 台灣熱門 Facebook 粉絲專頁</h1>
+        <h1>Facebook 粉絲專頁收集</h1>
 
-        <div class="pages-grid">
-            <!-- 1. 蔡阿嘎 -->
-            <div class="page-item">
-                <div class="page-title">蔡阿嘎</div>
-                <div class="fb-page"
-                     data-href="https://www.facebook.com/WithGaLoveTaiwan"
-                     data-tabs="timeline"
-                     data-width="300"
-                     data-height="500"
-                     data-small-header="false"
-                     data-adapt-container-width="true"
-                     data-hide-cover="false"
-                     data-show-facepile="true">
-                </div>
+        <!-- 新增粉專表單 -->
+        <div class="add-form">
+            <h2>➕ 新增粉絲專頁</h2>
+            <div class="form-group">
+                <label for="pageTitle">粉專名稱：</label>
+                <input type="text" id="pageTitle" placeholder="例如：蔡阿嘎">
             </div>
+            <div class="form-group">
+                <label for="pageUrl">粉專網址：</label>
+                <input type="text" id="pageUrl" placeholder="例如：https://www.facebook.com/WithGaLoveTaiwan">
+            </div>
+            <button class="btn btn-primary" onclick="addPage()">新增粉專</button>
+        </div>
 
-            <!-- 2. 館長成吉思汗 -->
-            <div class="page-item">
-                <div class="page-title">館長成吉思汗</div>
-                <div class="fb-page"
-                     data-href="https://www.facebook.com/MuscleBeachGym"
-                     data-tabs="timeline"
-                     data-width="300"
-                     data-height="500"
-                     data-small-header="false"
-                     data-adapt-container-width="true"
-                     data-hide-cover="false"
-                     data-show-facepile="true">
-                </div>
-            </div>
+        <!-- 粉專列表 -->
+        <div class="pages-grid" id="pagesGrid">
+            <!-- 動態生成 -->
+        </div>
 
-            <!-- 3. 反正我很閒 -->
-            <div class="page-item">
-                <div class="page-title">反正我很閒</div>
-                <div class="fb-page"
-                     data-href="https://www.facebook.com/Whateverlazyartist"
-                     data-tabs="timeline"
-                     data-width="300"
-                     data-height="500"
-                     data-small-header="false"
-                     data-adapt-container-width="true"
-                     data-hide-cover="false"
-                     data-show-facepile="true">
-                </div>
-            </div>
-
-            <!-- 4. 這群人 TGOP -->
-            <div class="page-item">
-                <div class="page-title">這群人 TGOP</div>
-                <div class="fb-page"
-                     data-href="https://www.facebook.com/TGOP666"
-                     data-tabs="timeline"
-                     data-width="300"
-                     data-height="500"
-                     data-small-header="false"
-                     data-adapt-container-width="true"
-                     data-hide-cover="false"
-                     data-show-facepile="true">
-                </div>
-            </div>
-
-            <!-- 5. 木曜4超玩 -->
-            <div class="page-item">
-                <div class="page-title">木曜4超玩</div>
-                <div class="fb-page"
-                     data-href="https://www.facebook.com/muyes4/"
-                     data-tabs="timeline"
-                     data-width="300"
-                     data-height="500"
-                     data-small-header="false"
-                     data-adapt-container-width="true"
-                     data-hide-cover="false"
-                     data-show-facepile="true">
-                </div>
-            </div>
-
-            <!-- 6. 阿滴英文 -->
-            <div class="page-item">
-                <div class="page-title">阿滴英文</div>
-                <div class="fb-page"
-                     data-href="https://www.facebook.com/rayduenglish"
-                     data-tabs="timeline"
-                     data-width="300"
-                     data-height="500"
-                     data-small-header="false"
-                     data-adapt-container-width="true"
-                     data-hide-cover="false"
-                     data-show-facepile="true">
-                </div>
-            </div>
-
-            <!-- 7. 博恩站起來 -->
-            <div class="page-item">
-                <div class="page-title">博恩站起來</div>
-                <div class="fb-page"
-                     data-href="https://www.facebook.com/StandupBrian"
-                     data-tabs="timeline"
-                     data-width="300"
-                     data-height="500"
-                     data-small-header="false"
-                     data-adapt-container-width="true"
-                     data-hide-cover="false"
-                     data-show-facepile="true">
-                </div>
-            </div>
-
-            <!-- 8. 全聯福利中心 -->
-            <div class="page-item">
-                <div class="page-title">全聯福利中心</div>
-                <div class="fb-page"
-                     data-href="https://www.facebook.com/pxmartofficial"
-                     data-tabs="timeline"
-                     data-width="300"
-                     data-height="500"
-                     data-small-header="false"
-                     data-adapt-container-width="true"
-                     data-hide-cover="false"
-                     data-show-facepile="true">
-                </div>
-            </div>
-
-            <!-- 9. 7-ELEVEN Taiwan -->
-            <div class="page-item">
-                <div class="page-title">7-ELEVEN Taiwan</div>
-                <div class="fb-page"
-                     data-href="https://www.facebook.com/7ELEVEN.TW"
-                     data-tabs="timeline"
-                     data-width="300"
-                     data-height="500"
-                     data-small-header="false"
-                     data-adapt-container-width="true"
-                     data-hide-cover="false"
-                     data-show-facepile="true">
-                </div>
-            </div>
-
-            <!-- 10. 蝦皮購物 Shopee -->
-            <div class="page-item">
-                <div class="page-title">蝦皮購物 Shopee</div>
-                <div class="fb-page"
-                     data-href="https://www.facebook.com/ShopeeTW"
-                     data-tabs="timeline"
-                     data-width="300"
-                     data-height="500"
-                     data-small-header="false"
-                     data-adapt-container-width="true"
-                     data-hide-cover="false"
-                     data-show-facepile="true">
-                </div>
-            </div>
+        <!-- 分頁導航 -->
+        <div class="pagination" id="pagination">
+            <!-- 動態生成 -->
         </div>
 
         <div class="footer">
             <p>使用 Facebook Page Plugin 嵌入台灣熱門粉絲專頁</p>
-            <p>© 2025 - 排版：每列 4 個粉專</p>
+            <p>© 2025 - 排版：每列 4 個粉專 | 可拖曳排序</p>
         </div>
     </div>
+
+    <!-- 編輯 Modal -->
+    <div id="editModal" class="modal">
+        <div class="modal-content">
+            <h2>✏️ 編輯粉絲專頁</h2>
+            <div class="form-group">
+                <label for="editTitle">粉專名稱：</label>
+                <input type="text" id="editTitle">
+            </div>
+            <div class="form-group">
+                <label for="editUrl">粉專網址：</label>
+                <input type="text" id="editUrl">
+            </div>
+            <button class="btn btn-primary" onclick="saveEdit()">儲存</button>
+            <button class="btn btn-secondary" onclick="closeEditModal()">取消</button>
+        </div>
+    </div>
+
+    <script>
+        // 全域變數
+        let pages = [];
+        let editingIndex = -1;
+        let draggedIndex = -1;
+        let currentPage = 1;
+        const ITEMS_PER_PAGE = 12; // 每頁 12 個 (3 列 × 4 個)
+
+        // 初始化
+        document.addEventListener('DOMContentLoaded', function() {
+            loadPages();
+            renderPages();
+            renderPagination();
+        });
+
+        // 從 localStorage 載入資料
+        function loadPages() {
+            const saved = localStorage.getItem('fbPages');
+            if (saved) {
+                pages = JSON.parse(saved);
+            } else {
+                // 預設粉專資料
+                pages = [
+                    { title: '蔡阿嘎', url: 'https://www.facebook.com/WithGaLoveTaiwan' },
+                    { title: '館長成吉思汗', url: 'https://www.facebook.com/MuscleBeachGym' },
+                    { title: '反正我很閒', url: 'https://www.facebook.com/Whateverlazyartist' },
+                    { title: '這群人 TGOP', url: 'https://www.facebook.com/TGOP666' },
+                    { title: '木曜4超玩', url: 'https://www.facebook.com/muyes4/' },
+                    { title: '阿滴英文', url: 'https://www.facebook.com/rayduenglish' },
+                    { title: '博恩站起來', url: 'https://www.facebook.com/StandupBrian' },
+                    { title: '全聯福利中心', url: 'https://www.facebook.com/pxmartofficial' },
+                    { title: '7-ELEVEN Taiwan', url: 'https://www.facebook.com/7ELEVEN.TW' },
+                    { title: '蝦皮購物 Shopee', url: 'https://www.facebook.com/ShopeeTW' }
+                ];
+                savePages();
+            }
+        }
+
+        // 儲存到 localStorage
+        function savePages() {
+            localStorage.setItem('fbPages', JSON.stringify(pages));
+        }
+
+        // 渲染粉專列表
+        function renderPages() {
+            const grid = document.getElementById('pagesGrid');
+            grid.innerHTML = '';
+
+            // 計算當前頁應該顯示的粉專
+            const startIndex = (currentPage - 1) * ITEMS_PER_PAGE;
+            const endIndex = startIndex + ITEMS_PER_PAGE;
+            const currentPages = pages.slice(startIndex, endIndex);
+
+            currentPages.forEach((page, relativeIndex) => {
+                const actualIndex = startIndex + relativeIndex;
+                const pageItem = document.createElement('div');
+                pageItem.className = 'page-item';
+                pageItem.draggable = true;
+                pageItem.dataset.index = actualIndex;
+
+                // 拖曳事件
+                pageItem.addEventListener('dragstart', handleDragStart);
+                pageItem.addEventListener('dragover', handleDragOver);
+                pageItem.addEventListener('drop', handleDrop);
+                pageItem.addEventListener('dragend', handleDragEnd);
+
+                pageItem.innerHTML = `
+                    <div class="page-controls">
+                        <button class="btn btn-small btn-edit" onclick="editPage(${actualIndex})">編輯</button>
+                        <button class="btn btn-small btn-delete" onclick="deletePage(${actualIndex})">刪除</button>
+                    </div>
+                    <div class="page-title">${page.title}</div>
+                    <div class="fb-page"
+                         data-href="${page.url}"
+                         data-tabs="timeline"
+                         data-width="300"
+                         data-height="500"
+                         data-small-header="false"
+                         data-adapt-container-width="true"
+                         data-hide-cover="false"
+                         data-show-facepile="true">
+                    </div>
+                `;
+
+                grid.appendChild(pageItem);
+            });
+
+            // 重新解析 Facebook SDK
+            if (window.FB) {
+                window.FB.XFBML.parse();
+            }
+        }
+
+        // 渲染分頁導航
+        function renderPagination() {
+            const pagination = document.getElementById('pagination');
+            const totalPages = Math.ceil(pages.length / ITEMS_PER_PAGE);
+
+            // 如果只有一頁或沒有資料，不顯示分頁
+            if (totalPages <= 1) {
+                pagination.innerHTML = '';
+                return;
+            }
+
+            let html = '';
+
+            // 上一頁按鈕
+            html += `<button onclick="prevPage()" ${currentPage === 1 ? 'disabled' : ''}>« 上一頁</button>`;
+
+            // 頁碼按鈕
+            for (let i = 1; i <= totalPages; i++) {
+                html += `<button class="${i === currentPage ? 'active' : ''}" onclick="goToPage(${i})">${i}</button>`;
+            }
+
+            // 下一頁按鈕
+            html += `<button onclick="nextPage()" ${currentPage === totalPages ? 'disabled' : ''}>下一頁 »</button>`;
+
+            // 頁面資訊
+            html += `<span class="page-info">第 ${currentPage} 頁 / 共 ${totalPages} 頁</span>`;
+
+            pagination.innerHTML = html;
+        }
+
+        // 跳轉到指定頁
+        function goToPage(page) {
+            const totalPages = Math.ceil(pages.length / ITEMS_PER_PAGE);
+            if (page >= 1 && page <= totalPages) {
+                currentPage = page;
+                renderPages();
+                renderPagination();
+            }
+        }
+
+        // 上一頁
+        function prevPage() {
+            if (currentPage > 1) {
+                currentPage--;
+                renderPages();
+                renderPagination();
+            }
+        }
+
+        // 下一頁
+        function nextPage() {
+            const totalPages = Math.ceil(pages.length / ITEMS_PER_PAGE);
+            if (currentPage < totalPages) {
+                currentPage++;
+                renderPages();
+                renderPagination();
+            }
+        }
+
+        // 新增粉專
+        function addPage() {
+            const title = document.getElementById('pageTitle').value.trim();
+            const url = document.getElementById('pageUrl').value.trim();
+
+            if (!title || !url) {
+                alert('請輸入粉專名稱和網址！');
+                return;
+            }
+
+            pages.push({ title, url });
+            savePages();
+
+            // 跳轉到最後一頁
+            const totalPages = Math.ceil(pages.length / ITEMS_PER_PAGE);
+            currentPage = totalPages;
+
+            renderPages();
+            renderPagination();
+
+            // 清空輸入框
+            document.getElementById('pageTitle').value = '';
+            document.getElementById('pageUrl').value = '';
+
+            alert('新增成功！');
+        }
+
+        // 編輯粉專
+        function editPage(index) {
+            editingIndex = index;
+            const page = pages[index];
+
+            document.getElementById('editTitle').value = page.title;
+            document.getElementById('editUrl').value = page.url;
+
+            document.getElementById('editModal').classList.add('show');
+        }
+
+        // 儲存編輯
+        function saveEdit() {
+            const title = document.getElementById('editTitle').value.trim();
+            const url = document.getElementById('editUrl').value.trim();
+
+            if (!title || !url) {
+                alert('請輸入粉專名稱和網址！');
+                return;
+            }
+
+            pages[editingIndex] = { title, url };
+            savePages();
+            renderPages();
+            renderPagination();
+            closeEditModal();
+
+            alert('編輯成功！');
+        }
+
+        // 關閉編輯 Modal
+        function closeEditModal() {
+            document.getElementById('editModal').classList.remove('show');
+            editingIndex = -1;
+        }
+
+        // 刪除粉專
+        function deletePage(index) {
+            if (confirm(`確定要刪除「${pages[index].title}」嗎？`)) {
+                pages.splice(index, 1);
+                savePages();
+
+                // 檢查當前頁是否還有資料，如果沒有則回到上一頁
+                const totalPages = Math.ceil(pages.length / ITEMS_PER_PAGE);
+                if (currentPage > totalPages && currentPage > 1) {
+                    currentPage = totalPages;
+                }
+
+                renderPages();
+                renderPagination();
+                alert('刪除成功！');
+            }
+        }
+
+        // 拖曳排序 - 開始拖曳
+        function handleDragStart(e) {
+            draggedIndex = parseInt(e.target.dataset.index);
+            e.target.classList.add('dragging');
+        }
+
+        // 拖曳排序 - 拖曳經過
+        function handleDragOver(e) {
+            e.preventDefault();
+        }
+
+        // 拖曳排序 - 放下
+        function handleDrop(e) {
+            e.preventDefault();
+            const dropIndex = parseInt(e.target.closest('.page-item').dataset.index);
+
+            if (draggedIndex !== dropIndex) {
+                // 交換位置
+                const draggedItem = pages[draggedIndex];
+                pages.splice(draggedIndex, 1);
+                pages.splice(dropIndex, 0, draggedItem);
+
+                savePages();
+                renderPages();
+                renderPagination();
+            }
+        }
+
+        // 拖曳排序 - 結束拖曳
+        function handleDragEnd(e) {
+            e.target.classList.remove('dragging');
+            draggedIndex = -1;
+        }
+
+        // 點擊 Modal 外部關閉
+        document.getElementById('editModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeEditModal();
+            }
+        });
+    </script>
 </body>
 </html>
